@@ -1,6 +1,19 @@
 from django.db import models
 
 
+class Country(models.Model):
+    """A country that plants are native to, e.g. Saudi Arabia with its flag."""
+
+    name = models.CharField(max_length=100)
+    flag = models.ImageField(upload_to="flags/")
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
 class Plant(models.Model):
     """A plant (fields from the task's UML)."""
 
@@ -20,6 +33,9 @@ class Plant(models.Model):
     category = models.CharField(max_length=64, choices=Category.choices)
     is_edible = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    # ManyToMany: a plant is native to many countries, and a country has many native plants.
+    # plant.countries.all() -> its countries,  country.plants.all() -> its plants (related_name)
+    countries = models.ManyToManyField(Country, related_name="plants", blank=True)
 
     def __str__(self) -> str:
         return self.name

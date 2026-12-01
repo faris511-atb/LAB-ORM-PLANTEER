@@ -10,7 +10,7 @@ IMAGE_MAX_MB = 5
 class PlantForm(forms.ModelForm):
     class Meta:
         model = Plant
-        fields = ["name", "about", "used_for", "image", "category", "is_edible"]
+        fields = ["name", "about", "used_for", "image", "category", "is_edible", "countries"]
         labels = {
             "name": "Plant Name",
             "about": "About",
@@ -18,12 +18,15 @@ class PlantForm(forms.ModelForm):
             "image": "Image",
             "category": "Category",
             "is_edible": "Is Edible",
+            "countries": "Native To",
         }
         widgets = {
             "name": forms.TextInput(attrs={"placeholder": "e.g. Pomegranate"}),
             "about": forms.Textarea(attrs={"rows": 4, "placeholder": "Brief about the plant"}),
             "used_for": forms.Textarea(attrs={"rows": 3, "placeholder": "e.g. Salads and cooking"}),
             "image": forms.FileInput(attrs={"accept": "image/*"}),
+            # ManyToMany: a checkbox for every country, the user can tick many
+            "countries": forms.CheckboxSelectMultiple,
         }
 
     def clean_image(self):

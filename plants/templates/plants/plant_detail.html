@@ -34,6 +34,19 @@
     <h1>{{ plant.name }}</h1>
     <p class="muted">{{ plant.get_category_display }}</p>
     <p class="muted small">{{ plant.about|linebreaksbr }}</p>
+    {# Native to: the plant's countries (ManyToMany). Click one to see all the plants of that country #}
+    <div class="native">
+      <strong>Native to:</strong>
+      {% if countries %}
+        <div class="country-list">
+          {% for country in countries %}
+            <a class="country-chip" href="{% url 'plants:country' country.id %}"><img src="{{ country.flag.url }}" alt="">{{ country.name }}</a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <span class="muted small">Not added yet.</span>
+      {% endif %}
+    </div>
     <p><strong>Is Edible:</strong> {% if plant.is_edible %}Yes{% else %}No{% endif %}</p>
     <p><strong>Used For:</strong><br>{{ plant.used_for|linebreaksbr }}</p>
     <div class="actions">

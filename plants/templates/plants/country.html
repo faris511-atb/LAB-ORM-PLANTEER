@@ -1,0 +1,23 @@
+{% extends "main/base.html" %}
+{% block title %}Plants of {{ country.name }}{% endblock %}
+
+{# All the plants native to one country: country.plants.all() (the other side of the ManyToMany) #}
+{% block content %}
+<section class="section">
+  <div class="country-head">
+    <img class="country-flag" src="{{ country.flag.url }}" alt="Flag of {{ country.name }}">
+    <div>
+      <h1>{{ country.name }}</h1>
+      <p class="muted">{{ plants|length }} native plant{{ plants|length|pluralize }}</p>
+    </div>
+  </div>
+
+  <div class="plant-grid">
+    {% for plant in plants %}
+      {% include "plants/partials/plant_card.html" %}
+    {% empty %}
+      <p class="muted empty">No plants native to {{ country.name }} yet. <a href="{% url 'plants:all' %}">See all plants</a>.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

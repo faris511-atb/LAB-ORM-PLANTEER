@@ -18,6 +18,14 @@
     {% if plant %}<img class="current-image" src="{{ plant.image.url }}" alt="Current image of {{ plant.name }}">{% endif %}
     {% include "main/partials/field.html" with field=form.image %}
     <label class="check">{{ form.is_edible }} {{ form.is_edible.label }}</label>
+    {# ManyToMany: tick the countries the plant is native to #}
+    <fieldset class="field countries-field">
+      <legend>{{ form.countries.label }}</legend>
+      <div class="country-checks">
+        {% for option in form.countries %}<label class="country-check">{{ option.tag }} {{ option.choice_label }}</label>{% endfor %}
+      </div>
+      {% if form.countries.errors %}<p class="error">{{ form.countries.errors.0 }}</p>{% endif %}
+    </fieldset>
     <div class="actions">
       <button class="btn" type="submit">{% if plant %}Save Changes{% else %}Add Plant{% endif %}</button>
       <a class="btn btn-outline" href="{% if plant %}{% url 'plants:detail' plant.id %}{% else %}{% url 'plants:all' %}{% endif %}">Cancel</a>

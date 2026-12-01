@@ -5,7 +5,7 @@
 <section class="section">
   <div class="page-head">
     <h1>All Plants</h1>
-    {# Filter by category and is_edible: the choices are sent in the URL (?category=fruit&is_edible=true) #}
+    {# Filter by category, is_edible and country: the choices are sent in the URL (?category=fruit&is_edible=true&country=3) #}
     <form class="filters" method="get" action="{% url 'plants:all' %}">
       <select name="category" aria-label="Category">
         <option value="">All Categories</option>
@@ -18,10 +18,20 @@
         <option value="true" {% if is_edible == "true" %}selected{% endif %}>Edible</option>
         <option value="false" {% if is_edible == "false" %}selected{% endif %}>Not Edible</option>
       </select>
+      <select name="country" aria-label="Native to">
+        <option value="">All Countries</option>
+        {% for country in countries %}
+          <option value="{{ country.id }}" {% if country == selected_country %}selected{% endif %}>{{ country.name }}</option>
+        {% endfor %}
+      </select>
       <button class="btn btn-small" type="submit">Filter</button>
-      {% if category or is_edible %}<a class="clear" href="{% url 'plants:all' %}">Clear</a>{% endif %}
+      {% if category or is_edible or selected_country %}<a class="clear" href="{% url 'plants:all' %}">Clear</a>{% endif %}
     </form>
   </div>
+
+  {% if selected_country %}
+    <p class="filter-note"><img src="{{ selected_country.flag.url }}" alt=""> Plants native to <strong>{{ selected_country.name }}</strong> ({{ plants|length }})</p>
+  {% endif %}
 
   <div class="plant-grid">
     {% for plant in plants %}
